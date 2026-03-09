@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All chats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Welcome to WhatsApp here your all chats</h1>
+    <form action="http://localhost:8080/chat/new" method="get">
+        <button class="new">New chat</button>
+    </form><br><br>
+    <% for(let chat of chats){ %>
+        <div class="chat">
+            <h3>From : <%= chat.from %></h3>
+            <div class="msg">
+                <p>Message : <%= chat.message %></p>
+            </div>
+            <h3>Recived By :<%= chat.to %></h3>
+            <form action="http://localhost:8080/chat/<%= chat._id %>/edit" method="get">
+                <button>Edit</button>
+            </form>
+            <form action="http://localhost:8080/chat/<%= chat._id %>?_method=DELETE" method="post">
+                <button>Delete</button>
+            </form>
+        </div>
+    <% } %>
+</body>
+</html>
